@@ -44,6 +44,42 @@ function normalizePayload(payload) {
   }
 }
 
+function parsePossibleJson(value) {
+  if (typeof value !== 'string') {
+    return value
+  }
+
+  try {
+    return JSON.parse(value)
+  } catch {
+    return value
+  }
+}
+
+function getAnalysisFromPayload(payload) {
+  const parsedPayload = parsePossibleJson(payload)
+
+  if (!parsedPayload || typeof parsedPayload !== 'object') {
+    return {}
+  }
+
+  const source = Array.isArray(parsedPayload) ? parsedPayload[0] : parsedPayload
+  const parsedSource = parsePossibleJson(source)
+
+  if (!parsedSource || typeof parsedSource !== 'object') {
+    return {}
+  }
+
+  return (
+    parsePossibleJson(parsedSource.output) ||
+    parsePossibleJson(parsedSource.response?.output) ||
+    parsePossibleJson(parsedSource.response) ||
+    parsePossibleJson(parsedSource.data?.output) ||
+    parsePossibleJson(parsedSource.data) ||
+    parsedSource
+  )
+}
+
 function App() {
   const [complaintText, setComplaintText] = useState('')
   const [loading, setLoading] = useState(false)
@@ -161,7 +197,7 @@ function App() {
     }
   }
 
-  const analysis = result?.output ?? result
+  const analysis = getAnalysisFromPayload(result)
 
   return (
     <main className="page-shell">
@@ -295,7 +331,7 @@ function App() {
 }
 
 async function addToHistory(payload, complaintText, setComplaintHistory) {
-  const analysis = payload?.output ?? payload ?? {}
+  const analysis = getAnalysisFromPayload(payload)
   const createdAt = payload?.created_at || payload?.createdAt || new Date().toISOString()
   const entry = {
     id: payload?.ticket_id || payload?.ticketId || generateTicketId(),
