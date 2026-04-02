@@ -1,16 +1,34 @@
-# React + Vite
+## 🏛️ Municipal Complaint Redressal System — n8n AI Workflow
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An intelligent complaint processing pipeline built on **n8n** that automatically 
+receives, validates, classifies, and responds to municipal complaints using an LLM.
 
-Currently, two official plugins are available:
+### ⚙️ Workflow Overview
+1. **Receive Complaint** — Accepts POST requests with complaint text
+2. **Check Complaint Text** — Validates that input is non-empty
+3. **Analyze Complaint** — AI agent classifies the complaint using a structured system prompt
+4. **JSON Output Parser** — Validates and parses LLM output against a strict JSON schema
+5. **Return Analysis** — Returns structured complaint data to the caller
+6. **Return Error** — Handles invalid or empty inputs gracefully
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 📦 Output Fields
+- `summary`, `category`, `subcategory`, `department`
+- `priority` (Low / Medium / High)
+- `location`, `missing_information`, `follow_up_question`
+- `first_response_sla_hours` (6 / 24 / 48)
 
-## React Compiler
+### 🛠️ Built With
+- [n8n](https://n8n.io/) — Workflow automation
+- OpenAI GPT — Complaint classification
+- JSON Schema validation — Structured output enforcement
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🚀 Use Case
+Designed for civic tech applications where citizen complaints need to be 
+automatically triaged, categorized, and routed to the correct municipal department.
+```
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Topics/tags to add on GitHub:**
+```
+n8n, ai-workflow, llm, municipal, complaint-management, openai, json-schema, civic-tech, automation
